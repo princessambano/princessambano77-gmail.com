@@ -1,0 +1,494 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Minimal user account and role record compliant with RA 10173 Data Privacy Act.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "fullName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 160
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "purok": {
+          "type": "string",
+          "enum": ["Purok 1", "Purok 2", "Purok 3", "Purok 4", "Purok 5", "Purok 6", "Purok 7"]
+        },
+        "role": {
+          "type": "string",
+          "enum": ["resident", "responder", "bdrrmc", "admin"]
+        },
+        "privacyConsentAccepted": {
+          "type": "boolean"
+        },
+        "privacyConsentAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "fullName", "email", "purok", "role", "privacyConsentAccepted", "privacyConsentAt", "createdAt", "updatedAt"]
+    },
+    "ResponderDirectoryEntry": {
+      "title": "ResponderDirectoryEntry",
+      "description": "Non-PII staff roster for assigning incidents to Tanod/Responders.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "fullName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "role": {
+          "type": "string",
+          "enum": ["responder", "bdrrmc", "admin"]
+        },
+        "purok": {
+          "type": "string",
+          "enum": ["Purok 1", "Purok 2", "Purok 3", "Purok 4", "Purok 5", "Purok 6", "Purok 7"]
+        },
+        "available": {
+          "type": "boolean"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "fullName", "role", "purok", "available", "updatedAt"]
+    },
+    "IncidentReport": {
+      "title": "IncidentReport",
+      "description": "Community safety or disaster incident report filed by a resident or responder.",
+      "type": "object",
+      "properties": {
+        "trackingCode": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 32,
+          "pattern": "^[A-Z0-9\\-]+$"
+        },
+        "reporterId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "reporterName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "isAnonymous": {
+          "type": "boolean"
+        },
+        "type": {
+          "type": "string",
+          "enum": ["crime", "fire", "accident", "flood", "hazard", "other"]
+        },
+        "isEmergency": {
+          "type": "boolean"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 1500
+        },
+        "purok": {
+          "type": "string",
+          "enum": ["Purok 1", "Purok 2", "Purok 3", "Purok 4", "Purok 5", "Purok 6", "Purok 7"]
+        },
+        "locationLabel": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 200
+        },
+        "lat": {
+          "type": "number"
+        },
+        "lng": {
+          "type": "number"
+        },
+        "photoUrl": {
+          "type": "string",
+          "maxLength": 2048
+        },
+        "incidentDateTime": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Pending", "Verified", "Assigned", "In Progress", "Resolved"]
+        },
+        "assignedToUid": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "assignedToName": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "remarks": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["trackingCode", "reporterId", "reporterName", "isAnonymous", "type", "isEmergency", "description", "purok", "locationLabel", "lat", "lng", "incidentDateTime", "status", "createdAt", "updatedAt"]
+    },
+    "Announcement": {
+      "title": "Announcement",
+      "description": "Barangay safety alert or disaster advisory.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "body": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 2000
+        },
+        "severity": {
+          "type": "string",
+          "enum": ["info", "warning", "critical"]
+        },
+        "category": {
+          "type": "string",
+          "enum": ["alert", "advisory", "weather", "community"]
+        },
+        "purokScope": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "authorId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "authorName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "active": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["title", "body", "severity", "category", "purokScope", "authorId", "authorName", "active", "createdAt", "updatedAt"]
+    },
+    "EvacuationCenter": {
+      "title": "EvacuationCenter",
+      "description": "Designated evacuation center in Barangay Anahawon with capacity and coordinates.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 140
+        },
+        "purok": {
+          "type": "string",
+          "enum": ["Purok 1", "Purok 2", "Purok 3", "Purok 4", "Purok 5", "Purok 6", "Purok 7"]
+        },
+        "address": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 200
+        },
+        "capacity": {
+          "type": "number"
+        },
+        "currentOccupancy": {
+          "type": "number"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Open", "Standby", "Full", "Closed"]
+        },
+        "facilities": {
+          "type": "array"
+        },
+        "contactNumber": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "lat": {
+          "type": "number"
+        },
+        "lng": {
+          "type": "number"
+        },
+        "updatedBy": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["name", "purok", "address", "capacity", "currentOccupancy", "status", "facilities", "contactNumber", "lat", "lng", "updatedBy", "updatedAt"]
+    },
+    "HazardZone": {
+      "title": "HazardZone",
+      "description": "Sanitized hazard zone or verified incident marker displayed on the barangay map.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 140
+        },
+        "hazardType": {
+          "type": "string",
+          "enum": ["flood", "landslide", "fire", "crime", "accident", "roadblock", "other"]
+        },
+        "severity": {
+          "type": "string",
+          "enum": ["low", "moderate", "high", "critical"]
+        },
+        "purok": {
+          "type": "string",
+          "enum": ["Purok 1", "Purok 2", "Purok 3", "Purok 4", "Purok 5", "Purok 6", "Purok 7"]
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "lat": {
+          "type": "number"
+        },
+        "lng": {
+          "type": "number"
+        },
+        "radiusMeters": {
+          "type": "number"
+        },
+        "active": {
+          "type": "boolean"
+        },
+        "sourceIncidentId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "updatedBy": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["title", "hazardType", "severity", "purok", "description", "lat", "lng", "radiusMeters", "active", "updatedBy", "createdAt", "updatedAt"]
+    },
+    "DisasterGuide": {
+      "title": "DisasterGuide",
+      "description": "Preparedness guide managed by BDRRMC Officers.",
+      "type": "object",
+      "properties": {
+        "hazardType": {
+          "type": "string",
+          "enum": ["typhoon", "flood", "earthquake", "fire"]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 120
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 400
+        },
+        "beforeSteps": {
+          "type": "array"
+        },
+        "duringSteps": {
+          "type": "array"
+        },
+        "afterSteps": {
+          "type": "array"
+        },
+        "goBagItems": {
+          "type": "array"
+        },
+        "updatedBy": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["hazardType", "title", "summary", "beforeSteps", "duringSteps", "afterSteps", "goBagItems", "updatedBy", "updatedAt"]
+    },
+    "EmergencyHotline": {
+      "title": "EmergencyHotline",
+      "description": "Emergency hotline number for tap-to-call.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "agency": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 30
+        },
+        "category": {
+          "type": "string",
+          "enum": ["barangay", "police", "fire", "medical", "rescue"]
+        },
+        "available24x7": {
+          "type": "boolean"
+        },
+        "priority": {
+          "type": "number"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["name", "agency", "phone", "category", "available24x7", "priority", "updatedAt"]
+    },
+    "UserNotification": {
+      "title": "UserNotification",
+      "description": "Targeted user notification for report status changes or responder assignments.",
+      "type": "object",
+      "properties": {
+        "recipientUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 140
+        },
+        "message": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 500
+        },
+        "type": {
+          "type": "string",
+          "enum": ["report_update", "assignment", "alert"]
+        },
+        "relatedId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "read": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["recipientUid", "title", "message", "type", "read", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profiles and RA 10173 consent timestamps."
+    },
+    "/responders/{userId}": {
+      "schema": { "$ref": "#/entities/ResponderDirectoryEntry" },
+      "description": "Non-PII staff roster for incident assignment."
+    },
+    "/incidents/{incidentId}": {
+      "schema": { "$ref": "#/entities/IncidentReport" },
+      "description": "Incident reports with status progression."
+    },
+    "/announcements/{announcementId}": {
+      "schema": { "$ref": "#/entities/Announcement" },
+      "description": "Community safety alerts and advisories."
+    },
+    "/evacuationCenters/{centerId}": {
+      "schema": { "$ref": "#/entities/EvacuationCenter" },
+      "description": "Evacuation center directory with capacity and coordinates."
+    },
+    "/hazards/{hazardId}": {
+      "schema": { "$ref": "#/entities/HazardZone" },
+      "description": "Barangay hazard zones and sanitized map pins."
+    },
+    "/disasterGuides/{guideId}": {
+      "schema": { "$ref": "#/entities/DisasterGuide" },
+      "description": "Editable disaster preparedness guides."
+    },
+    "/hotlines/{hotlineId}": {
+      "schema": { "$ref": "#/entities/EmergencyHotline" },
+      "description": "Emergency tap-to-call directory."
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/UserNotification" },
+      "description": "Per-user report status and assignment notifications."
+    }
+  }
+}

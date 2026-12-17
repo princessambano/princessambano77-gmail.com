@@ -1,0 +1,6 @@
+{
+  "name": "Anahawon SafeCommunity",
+  "description": "Community Safety Reporting and Disaster Preparedness Information System for Barangay Anahawon, Philippines.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
